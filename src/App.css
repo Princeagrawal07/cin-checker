@@ -899,3 +899,56 @@
     padding: 13px 0;
   }
 }
+
+@media (min-width: 761px) {
+  .topbar-note,
+  .eyebrow,
+  .eyebrow span,
+  .section-kicker,
+  .input-count,
+  .input-label,
+  .input-hint,
+  .local-note,
+  .guide-label,
+  .guide-number,
+  .guide-row code,
+  .guide-footnote p,
+  .invalid-filter,
+  .result-index,
+  .result-name > span,
+  .result-name .duplicate-label,
+  .format-badge,
+  .result-field dt,
+  .note-icon,
+  .footnote-mark,
+  .page-footer,
+  .page-footer > span {
+    font-size: 12px;
+  }
+
+  .intro-copy,
+  .input-error,
+  .guide-row strong,
+  .result-summary,
+  .result-summary strong,
+  .result-field dd,
+  .results-disclaimer p,
+  .message-list,
+  .empty-results {
+    font-size: 14px;
+  }
+
+  .input-panel textarea,
+  .result-name code {
+    font-size: 16px;
+  }
+
+  .primary-button,
+  .text-button {
+    font-size: 14px;
+  }
+
+  .result-name .result-summary-text {
+    font-size: 14px;
+  }
+}
