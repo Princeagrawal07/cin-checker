@@ -6,6 +6,7 @@ import {
 } from '../data/cinCodes.js'
 
 const CIN_LENGTH = 21
+const MIN_INCORPORATION_YEAR = 1850
 const LLPIN_PATTERN = /^([A-Z]{3})-?([0-9]{4})$/
 
 function addError(errors, code, section, message) {
@@ -125,7 +126,14 @@ function validateCin(normalized) {
   } else {
     const incorporationYear = Number(segments.incorporationYear)
     decoded.incorporationYear = incorporationYear
-    if (incorporationYear > new Date().getFullYear()) {
+    if (incorporationYear < MIN_INCORPORATION_YEAR) {
+      addError(
+        errors,
+        'CIN_EARLY_YEAR',
+        'incorporationYear',
+        `Year ${incorporationYear} is too early. It must be ${MIN_INCORPORATION_YEAR} or later.`,
+      )
+    } else if (incorporationYear > new Date().getFullYear()) {
       addError(
         errors,
         'CIN_FUTURE_YEAR',
@@ -240,6 +248,8 @@ function validateLlpin(normalized) {
       ? {
           series: match[1],
           number: match[2],
+          fullIdentifier: `${match[1]}-${match[2]}`,
+          hyphenAdded: !normalized.includes('-'),
         }
       : {},
   }

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { validateIdentifiers } from './utils/validator.js'
 import './App.css'
 
@@ -35,7 +35,8 @@ function ResultFields({ result }) {
             ['Listed', 'Not applicable'],
             ['State and year', 'Not available from LLPIN'],
             ['Letter series', decoded.series],
-            ['LLPIN', decoded.number],
+            ['Number series', decoded.number],
+            ['LLPIN', decoded.fullIdentifier],
           ]
         : []
 
@@ -63,7 +64,7 @@ function getErrorSectionLabel(section) {
     letterSeries: 'letter series',
     listingStatus: 'listing status',
     llpin: 'LLPIN',
-    number: 'LLPIN',
+    number: 'number series',
     registrationNumber: 'registration number',
     separator: 'separator',
     stateCode: 'state code',
@@ -71,9 +72,32 @@ function getErrorSectionLabel(section) {
   return labels[section] ?? section
 }
 
+function getResultSummary(result) {
+  if (!result.formatValid) {
+    const firstError = result.errors[0]?.message ?? 'Invalid identifier format.'
+    const remainingErrors = result.errors.length - 1
+    return `${firstError}${remainingErrors > 0 ? ` +${remainingErrors} more` : ''}`
+  }
+
+  if (result.kind === 'LLPIN') return 'LLP'
+  if (result.kind !== 'CIN') return ''
+
+  const { companyType, incorporationYear, listingStatus, stateCode } = result.decoded
+  return [
+    'Company',
+    listingStatus?.name,
+    stateCode?.name,
+    incorporationYear,
+    companyType?.name,
+  ]
+    .filter((value) => value !== undefined && value !== null)
+    .join(' · ')
+}
+
 function ResultCard({ result }) {
   const { duplicateOfLine, errors, formatValid, kind, lineNumber, normalized, warnings } =
     result
+  const hyphenAdded = kind === 'LLPIN' && result.decoded.hyphenAdded
 
   return (
     <details
@@ -84,7 +108,7 @@ function ResultCard({ result }) {
           <span className="result-index">LINE {lineNumber}</span>
           <div className="result-name">
             <code>{normalized || 'Blank input'}</code>
-            <span>{kind ? `${kind} format` : 'Unrecognized format'}</span>
+            <span className="result-summary-text">{getResultSummary(result)}</span>
             {duplicateOfLine && (
               <span className="duplicate-label">Duplicate of line {duplicateOfLine}</span>
             )}
@@ -112,8 +136,13 @@ function ResultCard({ result }) {
           </ul>
         )}
 
-        {warnings.length > 0 && (
+        {(hyphenAdded || warnings.length > 0) && (
           <ul className="message-list warning-list" aria-label="Notes">
+            {hyphenAdded && (
+              <li key="hyphen-added">
+                Hyphen added. The standard form is {result.decoded.fullIdentifier}
+              </li>
+            )}
             {warnings.map((warning) => (
               <li key={warning.code}>{warning.message}</li>
             ))}
@@ -148,6 +177,20 @@ function App() {
   const [results, setResults] = useState(null)
   const [formError, setFormError] = useState('')
   const [invalidOnly, setInvalidOnly] = useState(false)
+  const inputRef = useRef(null)
+  const resultsRef = useRef(null)
+  const scrollToResultsAfterKeyboardRef = useRef(false)
+
+  useEffect(() => {
+    if (!results || !scrollToResultsAfterKeyboardRef.current) return
+
+    scrollToResultsAfterKeyboardRef.current = false
+    const timeoutId = window.setTimeout(() => {
+      resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }, 350)
+
+    return () => window.clearTimeout(timeoutId)
+  }, [results])
 
   function handleSubmit(event) {
     event.preventDefault()
@@ -157,6 +200,8 @@ function App() {
       return
     }
 
+    inputRef.current?.blur()
+    scrollToResultsAfterKeyboardRef.current = true
     setResults(markDuplicates(validateIdentifiers(input)))
     setFormError('')
   }
@@ -184,6 +229,7 @@ function App() {
   const visibleResults = invalidOnly
     ? results?.filter((result) => !result.formatValid)
     : results
+  const inputLineCount = input.split(/\r?\n/).filter((line) => line.trim()).length
 
   return (
     <div className="app-shell">
@@ -217,7 +263,7 @@ function App() {
                 <h2>Start with an ID</h2>
               </div>
               <span className="input-count">
-                {input.split(/\r?\n/).filter((line) => line.trim()).length} lines
+                {inputLineCount} {inputLineCount === 1 ? 'line' : 'lines'}
               </span>
             </div>
 
@@ -226,6 +272,7 @@ function App() {
             </label>
             <textarea
               id="identifier-input"
+              ref={inputRef}
               name="identifiers"
               value={input}
               onChange={handleInputChange}
@@ -308,7 +355,12 @@ function App() {
         </section>
 
         {results && (
-          <section className="results-section" aria-labelledby="results-title" aria-live="polite">
+          <section
+            className="results-section"
+            aria-labelledby="results-title"
+            aria-live="polite"
+            ref={resultsRef}
+          >
             <div className="results-disclaimer">
               <span className="note-icon" aria-hidden="true">i</span>
               <p>Format check only. This does not confirm the company or LLP exists.</p>

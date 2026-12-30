@@ -517,6 +517,11 @@
   font-size: 9px;
 }
 
+.result-name .result-summary-text {
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
 .result-name .duplicate-label {
   width: fit-content;
   margin-top: 2px;
@@ -776,23 +781,68 @@
     width: calc(100% - 30px);
   }
 
+  .topbar {
+    height: auto;
+    min-height: 60px;
+    flex-basis: auto;
+    padding: 8px 0;
+  }
+
   .brand-logo {
     width: 124px;
   }
 
   .topbar-note {
-    max-width: 132px;
+    max-width: 142px;
     gap: 7px;
-    font-size: 9px;
+    font-size: 14px;
+    line-height: 1.25;
+  }
+
+  .eyebrow,
+  .section-kicker,
+  .input-count,
+  .input-label,
+  .input-hint,
+  .text-button,
+  .local-note,
+  .guide-label,
+  .guide-number,
+  .guide-row strong,
+  .guide-row code,
+  .invalid-filter,
+  .result-index,
+  .result-name > span,
+  .duplicate-label,
+  .format-badge,
+  .result-field dt,
+  .page-footer > span {
+    font-size: 14px;
+  }
+
+  .input-error,
+  .guide-footnote p,
+  .results-disclaimer p,
+  .message-list,
+  .empty-results {
+    font-size: 16px;
   }
 
   .page-main {
     padding-top: 20px;
   }
 
+  .intro-copy,
+  .primary-button,
+  .result-summary,
+  .result-summary strong,
+  .result-field dd {
+    font-size: 16px;
+  }
+
   .input-panel textarea {
     min-height: 94px;
-    font-size: 12px;
+    font-size: 16px;
   }
 
   .form-actions {
@@ -817,12 +867,16 @@
   }
 
   .result-name code {
-    font-size: 10px;
+    font-size: 16px;
+  }
+
+  .result-name .duplicate-label {
+    font-size: 14px;
   }
 
   .format-badge {
     padding: 5px 6px;
-    font-size: 8px;
+    font-size: 14px;
   }
 
   .result-body {
@@ -830,7 +884,12 @@
   }
 
   .result-fields {
-    gap: 12px 9px;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .results-controls {
+    flex-wrap: wrap;
   }
 
   .page-footer {

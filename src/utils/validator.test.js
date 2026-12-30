@@ -79,20 +79,32 @@ test('reports exact digit and letter counts for malformed CIN sections', () => {
 })
 
 test('rejects incorporation years after the current year', () => {
-  const currentYear = new Date().getFullYear()
-  const currentYearResult = validateIdentifier(
-    `U12345MH${currentYear}PTC123456`,
-  )
-  const futureYear = currentYear + 1
+  const futureYear = new Date().getFullYear() + 1
   const futureResult = validateIdentifier(
     `X12A45MH${futureYear}PLC12D456`,
   )
 
-  assert.equal(currentYearResult.formatValid, true)
   assert.ok(futureResult.errors.some(({ code }) => code === 'CIN_FUTURE_YEAR'))
   assert.ok(futureResult.errors.some(({ code }) => code === 'CIN_LISTING_STATUS'))
   assert.ok(futureResult.errors.some(({ code }) => code === 'CIN_INDUSTRY_CODE'))
   assert.ok(futureResult.errors.some(({ code }) => code === 'CIN_REGISTRATION_NUMBER'))
+})
+
+test('rejects 1849 and accepts 1850 and the current incorporation year', () => {
+  const tooEarly = validateIdentifier('U12345MH1849PTC123456')
+  const minimumYear = validateIdentifier('U12345MH1850PTC123456')
+  const currentYear = new Date().getFullYear()
+  const currentYearResult = validateIdentifier(
+    `U12345MH${currentYear}PTC123456`,
+  )
+
+  assert.equal(tooEarly.formatValid, false)
+  assert.equal(
+    tooEarly.errors.find(({ code }) => code === 'CIN_EARLY_YEAR').message,
+    'Year 1849 is too early. It must be 1850 or later.',
+  )
+  assert.equal(minimumYear.formatValid, true)
+  assert.equal(currentYearResult.formatValid, true)
 })
 
 test('accepts historical state codes and rejects unrecognised state codes', () => {
@@ -180,7 +192,13 @@ test('accepts LLPINs with or without the display hyphen and only decodes encoded
   assert.equal(compact.formatValid, true)
   assert.equal(compact.decoded.series, 'AAB')
   assert.equal(compact.decoded.number, '1234')
-  assert.deepEqual(grouped.decoded, compact.decoded)
+  assert.equal(compact.decoded.fullIdentifier, 'AAB-1234')
+  assert.equal(compact.decoded.hyphenAdded, true)
+  assert.equal(grouped.formatValid, true)
+  assert.equal(grouped.decoded.series, compact.decoded.series)
+  assert.equal(grouped.decoded.number, compact.decoded.number)
+  assert.equal(grouped.decoded.fullIdentifier, 'AAB-1234')
+  assert.equal(grouped.decoded.hyphenAdded, false)
   assert.equal(grouped.existenceVerified, false)
   assert.ok(invalid.errors.some(({ code }) => code === 'LLPIN_LETTER_SERIES'))
   assert.ok(invalid.errors.some(({ code }) => code === 'LLPIN_NUMBER'))
