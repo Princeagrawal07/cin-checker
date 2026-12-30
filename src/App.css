@@ -901,6 +901,12 @@
 }
 
 @media (min-width: 761px) {
+  .panel-heading h2,
+  .guide-panel h2,
+  .results-heading h2 {
+    font-size: 27px;
+  }
+
   .topbar-note,
   .eyebrow,
   .eyebrow span,
@@ -912,7 +918,6 @@
   .guide-label,
   .guide-number,
   .guide-row code,
-  .guide-footnote p,
   .invalid-filter,
   .result-index,
   .result-name > span,
@@ -923,19 +928,20 @@
   .footnote-mark,
   .page-footer,
   .page-footer > span {
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .intro-copy,
   .input-error,
   .guide-row strong,
+  .guide-footnote p,
   .result-summary,
   .result-summary strong,
   .result-field dd,
   .results-disclaimer p,
   .message-list,
   .empty-results {
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .input-panel textarea,
@@ -945,10 +951,14 @@
 
   .primary-button,
   .text-button {
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .result-name .result-summary-text {
-    font-size: 14px;
+    font-size: 16px;
+  }
+
+  .intro-copy {
+    font-size: 18px;
   }
 }
