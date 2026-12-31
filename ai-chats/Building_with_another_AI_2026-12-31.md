@@ -1,17 +1,17 @@
 ---
 title: "Building with another AI"
-date: "2026-12-29T20:49:13.023Z"
+date: "2026-12-31T12:15:40.789Z"
 platform: "claude"
 url: "https://claude.ai/chat/0bfd45d6-463a-3a67-ac07-f20b28016956"
-messages: 53
+messages: 82
 model: "Sonnet"
 ---
 
 # Building with another AI
 
 > **URL:** https://claude.ai/chat/0bfd45d6-463a-3a67-ac07-f20b28016956  
-> **Exported:** 2026-12-29T20:49:13.023Z  
-> **Messages:** 53
+> **Exported:** 2026-12-31T12:15:40.789Z  
+> **Messages:** 82
 
 ---
 
@@ -69,6 +69,35 @@ model: "Sonnet"
 51. [Claude: **Push to GitHub** 1. On [github.com](https://gith...](#message-51)
 52. [You: S C:\Users\91829\cin-checker> git init >> git add ...](#message-52)
 53. [Claude: **The push worked.** Your code is on GitHub, and t...](#message-53)
+54. [You: i just add one more gile in vscod](#message-54)
+55. [Claude: Save the file, then run these in the terminal: ```...](#message-55)
+56. [You: now live](#message-56)
+57. [Claude: **If it's deployed, send me the link** and I'll tr...](#message-57)
+58. [You: [Image] any changes here](#message-58)
+59. [Claude: **No changes needed.** - Leave all three build set...](#message-59)
+60. [You: [Image] hwo can i provide its chats also](#message-60)
+61. [Claude: I'll check the current way to export Copilot chats...](#message-61)
+62. [You: but it will be json then](#message-62)
+63. [Claude: **Not if you use "Copy All"** (right-click in the ...](#message-63)
+64. [You: [Image] [Image] it sprrview isn same](#message-64)
+65. [Claude: **That's normal, it doesn't need to match.** Your ...](#message-65)
+66. [You: How we assess the project. AI steering 35 points, ...](#message-66)
+67. [Claude: Their description says <br>they use **automated ch...](#message-67)
+68. [You: Your AI chats Use each chat’s Share button and pas...](#message-68)
+69. [Claude: You need **two things for each chat**: a share lin...](#message-69)
+70. [You: [Image] why not loading](#message-70)
+71. [Claude: I can't tell the cause from the screenshot. It loo...](#message-71)
+72. [You: [Image] why hidden](#message-72)
+73. [Claude: **That's expected.** As the box says, **files are ...](#message-73)
+74. [You: can i make hidden as show](#message-74)
+75. [Claude: **No.** Claude's help page says an attached file i...](#message-75)
+76. [You: So after checking the website, I found some mistak...](#message-76)
+77. [Claude: **Use 1850 as the lower limit.** India's first com...](#message-77)
+78. [You: So if I change it on GitHub, then vercelwill autom...](#message-78)
+79. [Claude: **Yes.** Since you imported the project from GitHu...](#message-79)
+80. [You: I also told the agent to make a tiny summary, a li...](#message-80)
+81. [You: I also told the agent to make a tiny summary, a li...](#message-81)
+82. [Claude: Once the agent has finished and you've checked the...](#message-82)
 
 <a id="message-1"></a>
 
@@ -1129,7 +1158,373 @@ PS C:\Users\91829\cin-checker>
 
 **About your AI chats:** only one file is in `ai-chats` so far. You still need this chat and every other chat you used for this project, including the coding tool's history. Open each `.md` file and check that your own messages are there.
 
+<a id="message-54"></a>
+
+## You
+
+i just add one more gile in vscod
+
+<a id="message-55"></a>
+
+## Claude
+
+Save the file, then run these in the terminal:
+
+```bash
+git add .
+git status
+git commit -m "Add one more file"
+git push
+```
+
+At `git status`, check that only the files you expect are listed, with no `.env` or private files. If it's an AI chat, make sure it's inside the `ai-chats` folder first.
+
+<a id="message-56"></a>
+
+## You
+
+now live
+
+<a id="message-57"></a>
+
+## Claude
+
+**If it's deployed, send me the link** and I'll try to check it.
+
+**If you're asking how to make it live:**
+
+1. Open [vercel.com](https://vercel.com) and choose **Continue with GitHub**.
+2. Click **Add New → Project**.
+3. Click **Import** next to `cin-checker`. If it's missing, give Vercel access to that repository.
+4. Keep Framework as **Vite** and click **Deploy**.
+5. Click **Visit** and copy the address.
+
+Then open it in a private window and on your phone. If it asks visitors to sign in, use the main production link from the project's dashboard.
+
+<a id="message-58"></a>
+
+## You
+
+![](https://claude.ai/api/57708b15-f44a-4458-aac1-10dd8c623b2c/files/b4053270-67ea-441c-9ce6-5fdaefdc80f7/preview)
+
+any changes here
+
+<a id="message-59"></a>
+
+## Claude
+
+**No changes needed.**
+
+- Leave all three build settings as they are. `npm run build` and `dist` are correct for Vite.
+- Leave **Environment Variables** empty, because your app uses no API keys. If the empty row causes an error, remove it with the **−** button.
+
+Scroll down and click **Deploy**.
+
+<a id="message-60"></a>
+
+## You
+
+![](https://claude.ai/api/57708b15-f44a-4458-aac1-10dd8c623b2c/files/2790356b-5899-415e-9619-516e3580d0b7/preview)
+
+hwo can i provide its chats also
+
+<a id="message-61"></a>
+
+## Claude
+
+I'll check the current way to export Copilot chats.
+
+You can copy the whole chat as Markdown:
+
+1. Open the **CIN and LLPIN validation engine** session.
+2. **Right-click inside the chat** and choose "Copy All".
+3. In your `cin-checker\ai-chats` folder, create `copilot-chat.md`, paste and save.
+4. Check that your own messages are all there, especially the first one. Don't edit the text.
+
+If there's no "Copy All", press **Ctrl+Shift+P** and run "Chat: Export Chat...". That saves JSON, but FileSure asks for Markdown, so send me a screenshot of the menu in that case.
+
+Then run:
+
+```bash
+cd C:\Users\91829\cin-checker
+git add ai-chats
+git commit -m "Add Copilot chat"
+git push
+```
+
+**Don't click "Sync Changes"** at the top. It shows `91829`, which looks like your whole user folder is a Git repo, so it could upload the wrong files. Use the terminal commands above.
+
+Also export **this chat**, and any other session you used for this project.
+
+<a id="message-62"></a>
+
+## You
+
+but it will be json then
+
+<a id="message-63"></a>
+
+## Claude
+
+**Not if you use "Copy All"** (right-click in the chat). That copies Markdown, so you just paste it into a `.md` file. JSON is only from "Export Chat".
+
+**If "Copy All" isn't there**, export the JSON, save it as `ai-chats/copilot.json`, and convert it. Create `convert.cjs` in `cin-checker`:
+
+```js
+const fs = require('fs');
+const chat = JSON.parse(fs.readFileSync('ai-chats/copilot.json', 'utf8'));
+const md = chat.requests.map(r => {
+  const reply = (r.response || [])
+    .map(p => typeof p.value === 'string' ? p.value : '')
+    .join('');
+  return `## Me\n\n${r.message.text}\n\n## Copilot\n\n${reply}`;
+}).join('\n\n');
+fs.writeFileSync('ai-chats/copilot-chat.md', md);
+```
+
+Run `node convert.cjs`.
+
+This keeps the text of your messages and Copilot's replies, but may miss tool steps or file names. So **upload the JSON too**. Open the `.md` and compare it with the chat. If it's empty or broken, the JSON layout is different, so send me the error.
+
+<a id="message-64"></a>
+
+## You
+
+![](https://claude.ai/api/57708b15-f44a-4458-aac1-10dd8c623b2c/files/77214ab5-04c6-4079-be6a-198ca3edd1ec/preview)
+
+![](https://claude.ai/api/57708b15-f44a-4458-aac1-10dd8c623b2c/files/31336c19-422c-4dc1-adbc-9260811947be/preview)
+
+it sprrview isn same
+
+<a id="message-65"></a>
+
+## Claude
+
+**That's normal, it doesn't need to match.** Your ChatGPT file was made by an export tool that adds the title table. "Copy All" gives only the messages.
+
+The `:::writing{...}` text is most likely formatting that came along when you pasted the prompt from ChatGPT. **Leave it**, because they ask for unedited chats.
+
+Just check two things:
+
+- Scroll to the bottom and make sure your **last message and its reply** are there.
+- Make sure Copilot's replies appear too, not only your messages.
+
+I can see other files in `ai-chats`, but not their full names. Make sure **this Claude chat** is one of them. Export it at the very end, so it has all the messages.
+
+<a id="message-66"></a>
+
+## You
+
+How we assess the project. AI steering 35 points, system architecture 20, functionality 20, presentation 15 and design 10,how are they seeing tht
+
+<a id="message-67"></a>
+
+## Claude
+
+Their description says <br>they use **automated checks and AI** to assess and rank projects. It doesn't say which tool checks which score, so this is my best guess:
+
+| Area | Points | What they likely look at |
+|---|---|---|
+| AI steering | 35 | Your chats and video: clear prompts, checking the AI, correcting it |
+| System architecture | 20 | Your code and video: how input becomes a result, and why it's built that way |
+| Functionality | 20 | The live page, tested with tricky numbers |
+| Presentation | 15 | Probably your video and how clearly you explain |
+| Design | 10 | Looks, ease of use, laptop and phone |
+
+**AI steering is the biggest**, so show real examples in your video:
+
+- `2099` and `ZZ` were marked valid. You spotted it and got it fixed.
+- MCA couldn't be checked. The limitation was written down, not hidden.
+- The page was green. You compared it with FileSure's site and changed it.
+
+For architecture, show this flow: **input → `validator.js` checks it using the lists in `cinCodes.js` → `App.jsx` shows the result.**
+
+<a id="message-68"></a>
+
+## You
+
+Your AI chats
+Use each chat’s Share button and paste that link, one on each line, up to 10. The address in your browser bar is private. Also save each chat as a Markdown file (.md) in a folder named ai-chats in your repository, with a chat-export browser extension. We don’t accept a project without it: we can’t always open share links, and a chat we can’t read counts as not sent
+
+<a id="message-69"></a>
+
+## Claude
+
+You need **two things for each chat**: a share link and a `.md` file.
+
+| Chat | Share link | `.md` file in `ai-chats` |
+|---|---|---|
+| ChatGPT | Click **Share** and copy the link | Already added |
+| Claude (this one) | Click **Share** and copy the link | Export with your chat-export extension |
+| Copilot | None, if it has no Share button | Already added |
+
+- **Don't copy the address from the browser bar.** It's private and they can't open it.
+- Open each share link in a private window to check it works.
+- Before sharing, check for private information, including in your screenshots.
+- Include any other chats you used for this project.
+
+**Export this chat last.** Save the file in `ai-chats`, then run:
+
+```bash
+git add ai-chats
+git commit -m "Add Claude chat"
+git push
+```
+
+Then open the file on GitHub and check that your own messages show in full. Paste the share links on their submission page, one per line.
+
+<a id="message-70"></a>
+
+## You
+
+![](https://claude.ai/api/57708b15-f44a-4458-aac1-10dd8c623b2c/files/6720b987-22b1-4712-acd7-689d4811a2ff/preview)
+
+why not loading
+
+<a id="message-71"></a>
+
+## Claude
+
+I can't tell the cause from the screenshot. It looks like a problem on ChatGPT's share page: your messages load, but its replies don't.
+
+Try these in order:
+
+1. **Refresh** the page and wait for it to load fully.
+2. Open the link in a normal window where you're logged in, or in another browser.
+3. In the original chat, check the replies show, then **create a new share link**. You can delete the old one under Settings → Data controls → Shared links.
+4. Test the new link in a private window again.
+
+**If it still fails, don't worry too much.** FileSure says they can't always open share links, which is why they require the `.md` file. Open your ChatGPT `.md` on GitHub and check that **the replies are there in full**, not just your messages. If they are, submit the link with a short note such as:
+
+> "Some replies may not load in the share link. The full chat is in the ai-chats folder."
+
+<a id="message-72"></a>
+
+## You
+
+![](https://claude.ai/api/57708b15-f44a-4458-aac1-10dd8c623b2c/files/6b9a8fa5-8f9b-47b5-b491-114a57639369/preview)
+
+why hidden
+
+<a id="message-73"></a>
+
+## Claude
+
+**That's expected.** As the box says, **files are hidden when a chat is shared**, so your screenshots don't show in the link. Your messages and the replies still do.
+
+You haven't done anything wrong. To let FileSure see the important ones, create a folder `ai-chats/screenshots` and add a few, such as:
+
+- `2099` or `ZZ` showing as valid (the mistake)
+- the same check showing as invalid (the fix)
+- the old green design and the new purple one
+
+Crop out your taskbar and anything private first. Then push them:
+
+```bash
+git add ai-chats
+git commit -m "Add key screenshots"
+git push
+```
+
+<a id="message-74"></a>
+
+## You
+
+can i make hidden as show
+
+<a id="message-75"></a>
+
+## Claude
+
+**No.** Claude's help page says an attached file isn't included in the shared snapshot (there's an exception only inside Team and Enterprise organisations).
+
+To show the important images, **put them in `ai-chats/screenshots`** in your GitHub repo and add one line to your README:
+
+```
+Screenshots are hidden in the shared chat links. Key ones are in ai-chats/screenshots.
+```
+
+<a id="message-76"></a>
+
+## You
+
+So after checking the website, I found some mistakes. Like when I click the check identifiers, I have to scroll down on my phone. So give a prompt like uh, to scroll directly to the result part, and if I write like 1500 or 1600, it is also taking the like there is an upper limit of not current year, but there is not any lower limit. And fix the what should be the ideal lower limit, or and if there is only one line, then it is all saying one lines. It should say one line. And the pixels are like font size is kind of small for phone, I think. And yes.
+
+<a id="message-77"></a>
+
+## Claude
+
+**Use 1850 as the lower limit.** India's first company registration law came in 1850, and some very old companies are still registered, so a later limit like 1900 could reject real CINs.
+
+Send this to Copilot:
+
+```
+Fix these issues I found on my phone. Don't change anything else.
+1. After tapping "Check identifiers" with input, scroll smoothly to the results. Close the keyboard first. If the box is empty, stay at the input and show the error.
+2. A CIN year before 1850 is Invalid, e.g. "Year 1600 is too early. It must be 1850 or later." Keep the future-year check.
+3. Show "1 line", but "0 lines" and "2 lines".
+4. On phone screens, increase small text: body and result text at least 16px, small labels at least 14px. Long CINs must not cause sideways scrolling.
+Add tests for 1849 (invalid), 1850 (valid) and the current year (valid). Run all tests and list each item as done or not done.
+```
+
+Then push, so Vercel updates the live site:
+
+```bash
+git add .
+git commit -m "Fix mobile issues and year limit"
+git push
+```
+
+Check all four on your **real phone**. This is also a good video example: you tested on your phone and found problems the AI's checks missed. Export the Copilot chat again afterwards.
+
+<a id="message-78"></a>
+
+## You
+
+So if I change it on GitHub, then vercelwill automatically update it.
+
+<a id="message-79"></a>
+
+## Claude
+
+**Yes.** Since you imported the project from GitHub, every change to the `main` branch is **deployed automatically**. It usually takes a minute or two.
+
+- Check the **Deployments** tab in Vercel for a **Ready** status, then refresh your live link.
+- If the build fails, the old version stays live. Open the failed deployment and send me the error.
+- If you edit a file directly on the GitHub website, run `git pull` in VS Code before your next change.
+
+<a id="message-80"></a>
+
+## You
+
+I also told the agent to make a tiny summary, a little summary under the name of the CIN, like before clicking the drop down to fully revealed all the information about the company. Before it shows a basic summary also, like along with these I also made that. So give the git prompts, git commands.
+
+<a id="message-81"></a>
+
+## You
+
+I also told the agent to make a tiny summary, a little summary under the name of the CIN, like before clicking the drop down to fully revealed all the information about the company. Before it shows a basic summary also, like along with these I also made that. So give the git prompts, git commands.
+
+<a id="message-82"></a>
+
+## Claude
+
+Once the agent has finished and you've checked the summary on your screen, run these in your `cin-checker` folder:
+
+```bash
+npm test
+npm run build
+git status
+git add .
+git commit -m "Add result summary and mobile fixes"
+git push
+```
+
+Push only if the test and build commands pass. If `npm test` says the script is missing, send me the message.
+
+At `git status`, check that no private files are listed. After Vercel shows **Ready**, check the summary on your phone: it should be short, readable and not cause sideways scrolling.
+
 ---
-*53 messages | ~6,741 words | 2026-12-29*
+*82 messages | ~8,813 words | 2026-12-31*
 
 [Exported with ChatExport AI](https://chatexportai.com/?utm_source=free_export&utm_medium=export&utm_campaign=product_attribution)
